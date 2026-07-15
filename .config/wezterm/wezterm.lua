@@ -11,12 +11,16 @@ local function get_current_working_dir(tab)
 end
 
 wezterm.on("format-tab-title", function(tab)
+	-- For ssh tabs show the remote hostname; otherwise the local working dir
+	-- (which for ssh reflects the local side and isn't meaningful).
+	local ssh_host = utils.get_ssh_host(tab)
+	local detail = ssh_host or get_current_working_dir(tab)
 	return wezterm.format({
 		{ Attribute = { Intensity = "Half" } },
 		{ Text = tab.is_active and " [" or "  " },
 		{ Text = utils.get_process(tab) },
 		{ Text = "  " },
-		{ Text = get_current_working_dir(tab) },
+		{ Text = detail },
 		{ Text = tab.is_active and "] " or "  " },
 		{ Foreground = { Color = theme.get_colors().cursor_fg } },
 	})
