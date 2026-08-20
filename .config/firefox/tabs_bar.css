@@ -1,111 +1,112 @@
 /*================== TABS BAR ==================*/
 
 #TabsToolbar {
-  padding: 6px 0px 2px 6px !important;
-  padding: 0px !important;
+  padding: 0 !important;
   background: rgba(var(--dark-color), 1) !important;
   border-bottom: 1px solid var(--separator) !important;
   height: 40px !important;
 }
 
-#tabs-newtab-button{
+#tabs-newtab-button,
+.titlebar-spacer[type="pre-tabs"] {
   display: none !important;
 }
 
-.titlebar-spacer[type="pre-tabs"] {
-  border: 0 !important;
+/* Show the all-tabs dropdown only when tabs actually overflow.
+   Carried over from hide_tabs_with_one_tab.css, which is no longer used. */
+#tabbrowser-tabs:not([overflow]) ~ #alltabs-button {
   display: none;
 }
 
-.tabbrowser-tab .tab-background {
-  margin: 0px !important;
+/*================== TABS ==================*/
+
+/* Firefox sets min-height: var(--tabstrip-min-height) here, which beats the
+   height above and leaves a gap under the tabs. Zeroing it lets #TabsToolbar's
+   40px win. (Carried over from hide_tabs_with_one_tab.css.) */
+#tabbrowser-tabs,
+#tabbrowser-arrowscrollbox {
+  min-height: 0 !important;
 }
 
-#tabbrowser-tabs:not([movingtab])>.tabbrowser-tab[beforeselected-visible]::after,
-#tabbrowser-tabs[movingtab]>.tabbrowser-tab[visuallyselected]::before,
-.tabbrowser-tab[visuallyselected]::after {
+/* Grow the tab by its own block margins so the background fills the strip
+   edge to edge; max-height then clamps it to the toolbar's 40px. */
+.tabbrowser-tab {
+  height: calc(var(--tab-min-height) + 2 * var(--tab-block-margin, 0px));
+  margin-left: -2px !important;
+  max-height: 40px !important;
+}
+
+.tabbrowser-tab .tab-background {
+  margin: 0 !important;
+}
+
+.tab-line {
+  height: 0 !important;
+}
+
+/* Kill the built-in tab separators and selected-tab curves */
+.tabbrowser-tab::before,
+.tabbrowser-tab::after,
+#tabbrowser-tabs:not([movingtab]) > .tabbrowser-tab[beforeselected-visible]::after,
+#tabbrowser-tabs[movingtab] > .tabbrowser-tab[visuallyselected]::before {
+  border-left: 0 !important;
   opacity: 0 !important;
 }
 
+/*================== TAB LABELS ==================*/
 
+/* Reserve the space the [ ] brackets take on the selected tab, so labels
+   don't shift when selection moves */
+.tab-label::before,
 .tab-label::after {
   content: " ";
   display: inline-block;
   width: 9.4px;
 }
 
-.tab-label::before {
-  content: " ";
-  display: inline-block;
-  width: 9.4px;
+.tabbrowser-tab[visuallyselected] .tab-label::before {
+  content: "[ ";
 }
-
 
 .tabbrowser-tab[visuallyselected] .tab-label::after {
   content: "\  ]";
   margin-left: 2px;
 }
 
-.tabbrowser-tab[visuallyselected] .tab-label::before {
-  content: "[ ";
-}
+/*================== TAB STATES ==================*/
 
-.tab-line {
-  height: 0px !important;
-}
-
-.tabbrowser-tab {
-  border-left: 1px var(--tabs-navbar-separator-style) var(--separator) !important;
-  border-right: 1px var(--tabs-navbar-separator-style) var(--separator) !important;
-  margin-left: -2px !important;
-  max-height: 40px !important;
-}
-
-.tabbrowser-tab:not([visuallyselected="true"]),
-.tabbrowser-tab:-moz-lwtheme {
+.tabbrowser-tab:not([visuallyselected="true"]) {
   color: rgba(var(--secondary-accent-color), 1) !important;
 }
 
-.tabbrowser-tab[selected] {
-  background: rgba(var(--accent-color), 1) !important;
-}
-
-tab[selected="true"] .tab-content {
-  color: rgba(var(--secondary-accent-color), 1) !important;
-}
-
-tab[selected="true"] .tab-background {
+.tabbrowser-tab[selected],
+.tabbrowser-tab[selected] .tab-background {
   background: rgba(var(--accent-color), 1) !important;
   box-shadow: none !important;
 }
 
-.tabbrowser-tab::after,
-.tabbrowser-tab::before {
-  border-left: 0 !important;
-  opacity: 0 !important;
+.tabbrowser-tab[selected] .tab-content {
+  color: rgba(var(--secondary-accent-color), 1) !important;
+}
+
+.tabbrowser-tab > .tab-stack {
+  border-right: solid 1px var(--separator) !important;
+}
+
+.tabbrowser-tab > .tab-stack > .tab-background {
+  border-radius: 4px !important;
+  transition: background-color 0.3s ease !important;
+}
+
+.tabbrowser-tab:not([selected]):hover > .tab-stack > .tab-background {
+  background-color: rgba(var(--accent-color), 0.7) !important;
 }
 
 .tab-close-button {
-  transition: all 0.3s ease !important;
+  transition: background-color 0.3s ease, fill-opacity 0.3s ease !important;
   border-radius: 4px !important;
 }
 
 .tab-close-button:hover {
   fill-opacity: 1 !important;
-}
-
-.tabbrowser-tab>.tab-stack {
-  border-right: solid 1px var(--separator) !important;
-}
-
-.tabbrowser-tab>.tab-stack>.tab-background {
-  border-radius: 4px !important;
-}
-
-.tabbrowser-tab>.tab-stack>.tab-background:not([selected="true"]) {
-  transition: all 0.3s ease !important;
-}
-
-.tabbrowser-tab:hover>.tab-stack>.tab-background:not([selected="true"]) {
-  background-color: rgba(var(--transparent-bgcolor), 0.7) !important;
 }

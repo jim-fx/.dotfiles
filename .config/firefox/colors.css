@@ -1,25 +1,27 @@
+/*================== COLORS ==================*/
+
+/* Colors are bare "r, g, b" triplets so rules can wrap them as
+   rgba(var(--x), <alpha>). Light is the default; the media query below
+   only overrides what actually differs between the two schemes. */
+
 :root {
-  --accent-color: 220, 220, 220;
-  --secondary-accent-color: 0, 0, 0;
-  --third-accent-color: 0, 0, 0;
-  --light-color: 0, 0, 0;
+  /* Base surface: tab bar, nav bar, bookmarks toolbar, sidebar */
   --dark-color: 255, 255, 255;
-  --caption-min-color: 215, 153, 33;
-  --caption-max-color: 69, 133, 136;
-  --caption-close-color: 177, 98, 134;
+  /* Raised surface: selected tab, hover/active states, inputs */
+  --accent-color: 220, 220, 220;
+  /* Icon fill */
+  --secondary-accent-color: 0, 0, 0;
+  /* Text */
+  --third-accent-color: 0, 0, 0;
+
   --separator: #222226;
 }
 
-@media (prefers-color-scheme: Dark) {
+@media (prefers-color-scheme: dark) {
   :root {
+    --dark-color: 0, 0, 0;
     --accent-color: 30, 30, 30;
     --secondary-accent-color: 255, 255, 255;
     --third-accent-color: 255, 255, 255;
-    --light-color: 255, 255, 255;
-    --dark-color: 0, 0, 0;
-    --caption-min-color: 215, 153, 33;
-    --caption-max-color: 69, 133, 136;
-    --caption-close-color: 177, 98, 134;
-    --separator: #222226;
   }
 }
