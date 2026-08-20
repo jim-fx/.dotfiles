@@ -66,6 +66,17 @@ local dark_theme = {
   },
 }
 
+-- Not part of wezterm's color palette: `separator` is our own, and
+-- `window_frame` is a top-level config option. Passing either inside
+-- `colors` makes wezterm complain about invalid Palette fields.
+local dark_ui = {
+  separator = colors.separator,
+  window_frame = {
+    active_titlebar_border_bottom = colors.separator,
+    inactive_titlebar_border_bottom = colors.separator,
+  },
+}
+
 local light_theme = {
   split = colors.surface0,
   foreground = colors.crust,
@@ -131,6 +142,14 @@ local light_theme = {
   },
 }
 
+local light_ui = {
+  separator = colors.separator,
+  window_frame = {
+    active_titlebar_border_bottom = colors.overlay0,
+    inactive_titlebar_border_bottom = colors.overlay0,
+  },
+}
+
 
 local function is_dark_mode()
   local appearance = wezterm.gui and wezterm.gui.get_appearance() or "Dark"
@@ -148,5 +167,15 @@ return {
     return is_dark_mode()
         and dark_theme
         or light_theme
-  end
+  end,
+  get_ui = function()
+    return is_dark_mode()
+        and dark_ui
+        or light_ui
+  end,
+  get_window_frame = function()
+    return is_dark_mode()
+        and dark_ui.window_frame
+        or light_ui.window_frame
+  end,
 }

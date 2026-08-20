@@ -26,4 +26,5 @@ return {
   base = "#020202",
   mantle = "#1E2030",
   crust = "#000000",
+  separator = "#222226",
 }

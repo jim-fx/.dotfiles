@@ -15,14 +15,18 @@ wezterm.on("format-tab-title", function(tab)
 	-- (which for ssh reflects the local side and isn't meaningful).
 	local ssh_host = utils.get_ssh_host(tab)
 	local detail = ssh_host or get_current_working_dir(tab)
+	local colors = theme.get_colors()
+	local ui = theme.get_ui()
 	return wezterm.format({
 		{ Attribute = { Intensity = "Half" } },
+		{ Foreground = { Color = colors.foreground } },
 		{ Text = tab.is_active and " [" or "  " },
 		{ Text = utils.get_process(tab) },
 		{ Text = "  " },
 		{ Text = detail },
-		{ Text = tab.is_active and "] " or "  " },
-		{ Foreground = { Color = theme.get_colors().cursor_fg } },
+		{ Text = tab.is_active and "]" or " " },
+		{ Foreground = { Color = ui.separator } },
+		{ Text = " │" },
 	})
 end)
 
@@ -89,6 +93,7 @@ return utils.merge({
 	disable_default_key_bindings = false,
 	color_scheme = theme.get_theme_name(),
 	colors = theme.get_colors(),
+	-- window_frame = theme.get_window_frame(),
 	leader = { key = "a", mods = "CTRL" },
 	keys = {
 		-- Keybindings similar to tmux
